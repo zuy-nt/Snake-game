@@ -1,0 +1,58 @@
+/* Scrollbar styling - Green theme */
+.scroll-pane {
+    -fx-background-color: transparent;
+}
+
+.scroll-pane .viewport {
+    -fx-background-color: transparent;
+}
+
+/* Vertical scrollbar */
+.scroll-pane .scroll-bar:vertical {
+    -fx-background-color: transparent;
+    -fx-pref-width: 14px;
+    -fx-translate-x: 0;
+}
+
+.scroll-pane .scroll-bar:vertical .track {
+    -fx-background-color: #1B5E20;
+    -fx-background-radius: 7px;
+    -fx-padding: 2px;
+}
+
+.scroll-pane .scroll-bar:vertical .track-background {
+    -fx-background-color: #388E3C;
+    -fx-background-radius: 7px;
+}
+
+.scroll-pane .scroll-bar:vertical .thumb {
+    -fx-background-color: #4CAF50;
+    -fx-background-radius: 6px;
+    -fx-background-insets: 0;
+    -fx-min-height: 30px;
+}
+
+.scroll-pane .scroll-bar:vertical .thumb:hover {
+    -fx-background-color: #66BB6A;
+}
+
+.scroll-pane .scroll-bar:vertical .thumb:pressed {
+    -fx-background-color: #388E3C;
+}
+
+/* Hide scrollbar arrows */
+.scroll-pane .scroll-bar:vertical .increment-button,
+.scroll-pane .scroll-bar:vertical .decrement-button {
+    -fx-background-color: transparent;
+    -fx-pref-height: 0;
+    -fx-pref-width: 0;
+    -fx-opacity: 0;
+}
+
+.scroll-pane .scroll-bar:vertical .increment-arrow,
+.scroll-pane .scroll-bar:vertical .decrement-arrow {
+    -fx-background-color: transparent;
+    -fx-pref-height: 0;
+    -fx-pref-width: 0;
+    -fx-opacity: 0;
+}

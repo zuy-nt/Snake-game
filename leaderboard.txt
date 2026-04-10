@@ -1,0 +1,6 @@
+#Snake Game Leaderboard
+#Mon Apr 06 23:26:30 GMT+07:00 2026
+classic=111,1200;Player,850;Player,650;cao meo dua hau,420;Player,360;Zuy,300;Player,270;Player,130
+math=kkk,120;gg,100;duy,90;Player,50;Player,50;kkk,20;Player,20;Player,0
+modern=thxg,780;2323,720;uu,600;ooo,600;A,570;ZZZ,320;222,240;55,200;77,180;22,180
+wall=000,750;thxg,660;Player,130;Zuuy,120;Player,100;thxg,60;w,50;a,50;s,0;Player,0

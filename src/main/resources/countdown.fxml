@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.effect.DropShadow?>
+<?import javafx.scene.layout.StackPane?>
+
+<StackPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="snake.CountdownController"
+           fx:id="countdownPane"
+           style="-fx-background-color: rgba(0, 0, 0, 0.7);">
+
+    <!-- Countdown Label - Centered -->
+    <Label fx:id="countdownLabel" text="3" alignment="CENTER"
+           style="-fx-font-size: 8em; -fx-font-family: Arial; -fx-font-weight: bold; -fx-text-fill: #FFD700;">
+        <effect>
+            <DropShadow radius="15" spread="0.5" color="#FFD700"/>
+        </effect>
+    </Label>
+
+</StackPane>

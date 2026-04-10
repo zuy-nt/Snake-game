@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.geometry.Pos?>
+<?import javafx.scene.Cursor?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.effect.DropShadow?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<VBox xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="snake.MenuController"
+      alignment="CENTER"
+      spacing="30"
+      style="-fx-background-color: #2E7D32;"
+      maxWidth="Infinity" maxHeight="Infinity">
+
+    <!-- Title - Uses font scaling -->
+    <Label fx:id="titleLabel" text="SNAKE" textFill="WHITE" 
+           style="-fx-font-size: 5em; -fx-font-family: Arial; -fx-font-weight: bold;">
+        <effect>
+            <DropShadow radius="10" spread="0.5" color="#1B5E20"/>
+        </effect>
+    </Label>
+
+    <!-- Buttons - Using maxWidth for responsiveness -->
+    <VBox spacing="15" alignment="CENTER" maxWidth="300">
+        <Button fx:id="playButton" text="PLAY" onAction="#onPlayButtonClick" 
+                maxWidth="Infinity" prefHeight="50" 
+                style="-fx-font-size: 1.5em; -fx-font-family: Arial; -fx-background-color: #4CAF50; -fx-text-fill: white; -fx-background-radius: 10; -fx-cursor: hand; -fx-padding: 10 30 10 30;">
+            <effect>
+                <DropShadow radius="5" spread="0.3" color="#1B5E20"/>
+            </effect>
+        </Button>
+        
+        <Button fx:id="highScoreButton" text="HIGH SCORE" onAction="#onHighScoreButtonClick" 
+                maxWidth="Infinity" prefHeight="50" 
+                style="-fx-font-size: 1.5em; -fx-font-family: Arial; -fx-background-color: #FF9800; -fx-text-fill: white; -fx-background-radius: 10; -fx-cursor: hand; -fx-padding: 10 30 10 30;">
+            <effect>
+                <DropShadow radius="5" spread="0.3" color="#E65100"/>
+            </effect>
+        </Button>
+        
+        <Button fx:id="settingsButton" text="SETTINGS" onAction="#onSettingsButtonClick" 
+                maxWidth="Infinity" prefHeight="50" 
+                style="-fx-font-size: 1.5em; -fx-font-family: Arial; -fx-background-color: #2196F3; -fx-text-fill: white; -fx-background-radius: 10; -fx-cursor: hand; -fx-padding: 10 30 10 30;">
+            <effect>
+                <DropShadow radius="5" spread="0.3" color="#0D47A1"/>
+            </effect>
+        </Button>
+        
+        <Button fx:id="exitButton" text="EXIT" onAction="#onExitButtonClick" 
+                maxWidth="Infinity" prefHeight="50" 
+                style="-fx-font-size: 1.5em; -fx-font-family: Arial; -fx-background-color: #F44336; -fx-text-fill: white; -fx-background-radius: 10; -fx-cursor: hand; -fx-padding: 10 30 10 30;">
+            <effect>
+                <DropShadow radius="5" spread="0.3" color="#B71C1C"/>
+            </effect>
+        </Button>
+    </VBox>
+
+    <padding>
+        <Insets top="50" bottom="50"/>
+    </padding>
+</VBox>

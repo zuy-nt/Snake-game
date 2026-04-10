@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.geometry.Pos?>
+<?import javafx.scene.Cursor?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.effect.DropShadow?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+<?import java.net.URL?>
+
+<StackPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="snake.GameModeController"
+      style="-fx-background-color: #2E7D32;"
+      maxWidth="Infinity" maxHeight="Infinity">
+
+    <stylesheets>
+        <URL value="@gamemode.css"/>
+    </stylesheets>
+
+    <VBox alignment="CENTER" spacing="25" StackPane.alignment="CENTER">
+        
+        <!-- Title -->
+        <Label text="SELECT GAME MODE" textFill="WHITE" 
+               style="-fx-font-size: 3em; -fx-font-family: Arial; -fx-font-weight: bold;">
+            <effect>
+                <DropShadow radius="10" spread="0.5" color="#1B5E20"/>
+            </effect>
+            <VBox.margin>
+                <Insets top="30" bottom="10"/>
+            </VBox.margin>
+        </Label>
+
+        <!-- Scrollable Game Mode Buttons Container -->
+        <ScrollPane fx:id="scrollPane" hbarPolicy="NEVER" vbarPolicy="ALWAYS"
+                    minHeight="350" maxHeight="400"
+                    minWidth="420" maxWidth="420"
+                    styleClass="game-mode-scroll"
+                    style="-fx-background-color: transparent; -fx-padding: 0;">
+            <StackPane>
+                <VBox spacing="25" alignment="CENTER_LEFT" minWidth="380" maxWidth="380" StackPane.alignment="CENTER_LEFT">
+                    <StackPane.margin>
+                        <Insets left="0"/>
+                    </StackPane.margin>
+                    <padding>
+                        <Insets left="34"/>
+                    </padding>
+                
+                <!-- Classic Mode Button -->
+                <Button fx:id="classicButton" text="CLASSIC MODE" onAction="#onClassicModeClick" 
+                        maxWidth="350" prefHeight="70" 
+                        style="-fx-font-size: 1.6em; -fx-font-family: Arial; -fx-font-weight: bold; -fx-background-color: #4CAF50; -fx-text-fill: white; -fx-background-radius: 15; -fx-cursor: hand; -fx-padding: 15 40 15 40;">
+                    <effect>
+                        <DropShadow radius="8" spread="0.3" color="#1B5E20"/>
+                    </effect>
+                </Button>
+                
+                <!-- Classic Mode Description -->
+                <Label text="Snake can pass through edges" textFill="#90EE90" 
+                       style="-fx-font-size: 1em; -fx-font-family: Arial;"/>
+
+                <!-- Wall Mode Button -->
+                <Button fx:id="wallButton" text="WALL MODE" onAction="#onWallModeClick" 
+                        maxWidth="350" prefHeight="70" 
+                        style="-fx-font-size: 1.6em; -fx-font-family: Arial; -fx-font-weight: bold; -fx-background-color: #F44336; -fx-text-fill: white; -fx-background-radius: 15; -fx-cursor: hand; -fx-padding: 15 40 15 40;">
+                    <effect>
+                        <DropShadow radius="8" spread="0.3" color="#B71C1C"/>
+                    </effect>
+                </Button>
+                
+                <!-- Wall Mode Description -->
+                <Label text="Snake dies when hitting walls" textFill="#FFCDD2" 
+                       style="-fx-font-size: 1em; -fx-font-family: Arial;"/>
+
+                <!-- Challenge Mode Button -->
+                <Button fx:id="modernButton" text="CHALLENGE MODE" onAction="#onModernModeClick"
+                        maxWidth="350" prefHeight="70" 
+                        style="-fx-font-size: 1.6em; -fx-font-family: Arial; -fx-font-weight: bold; -fx-background-color: #FF9800; -fx-text-fill: white; -fx-background-radius: 15; -fx-cursor: hand; -fx-padding: 15 40 15 40;">
+                    <effect>
+                        <DropShadow radius="8" spread="0.3" color="#E65100"/>
+                    </effect>
+                </Button>
+                
+                <!-- Challenge Mode Description -->
+                <Label text="Dynamic walls appear and disappear" textFill="#FFE0B2" 
+                       style="-fx-font-size: 1em; -fx-font-family: Arial;"/>
+
+                <!-- Versus Mode Button -->
+                <Button fx:id="versusButton" text="VERSUS MODE" onAction="#onVersusModeClick" 
+                        maxWidth="350" prefHeight="70" 
+                        style="-fx-font-size: 1.6em; -fx-font-family: Arial; -fx-font-weight: bold; -fx-background-color: #9C27B0; -fx-text-fill: white; -fx-background-radius: 15; -fx-cursor: hand; -fx-padding: 15 40 15 40;">
+                    <effect>
+                        <DropShadow radius="8" spread="0.3" color="#6A1B9A"/>
+                    </effect>
+                </Button>
+                
+                <!-- Versus Mode Description -->
+                <Label text="2 Players: Blue (WASD) vs Red (Arrows)" textFill="#E1BEE7" 
+                       style="-fx-font-size: 1em; -fx-font-family: Arial;"/>
+
+                <!-- Math Mode Button -->
+                <Button fx:id="mathButton" text="MATH MODE" onAction="#onMathModeClick" 
+                        maxWidth="350" prefHeight="70" 
+                        style="-fx-font-size: 1.6em; -fx-font-family: Arial; -fx-font-weight: bold; -fx-background-color: #00BCD4; -fx-text-fill: white; -fx-background-radius: 15; -fx-cursor: hand; -fx-padding: 15 40 15 40;">
+                    <effect>
+                        <DropShadow radius="8" spread="0.3" color="#006064"/>
+                    </effect>
+                </Button>
+                
+                <!-- Math Mode Description -->
+                <Label text="Solve math expressions by eating the correct operator" textFill="#B2EBF2" 
+                       style="-fx-font-size: 1em; -fx-font-family: Arial;"/>
+
+                <!-- Extra spacing at bottom -->
+                <VBox minHeight="30"/>
+                </VBox>
+            </StackPane>
+        </ScrollPane>
+
+        <!-- Back Button -->
+        <Button fx:id="backButton" text="BACK" onAction="#onBackButtonClick" 
+                maxWidth="200" prefHeight="45" 
+                style="-fx-font-size: 1.2em; -fx-font-family: Arial; -fx-background-color: #2196F3; -fx-text-fill: white; -fx-background-radius: 10; -fx-cursor: hand; -fx-padding: 10 30 10 30;">
+            <effect>
+                <DropShadow radius="5" spread="0.3" color="#0D47A1"/>
+            </effect>
+            <VBox.margin>
+                <Insets top="15" bottom="30"/>
+            </VBox.margin>
+        </Button>
+
+    </VBox>
+</StackPane>

@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.effect.DropShadow?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<VBox xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="snake.GameOverController"
+      alignment="CENTER" spacing="30"
+      style="-fx-background-color: #1a1a1a;"
+      maxWidth="Infinity" maxHeight="Infinity">
+
+    <!-- Vertical Spacer to help center content -->
+    <VBox VBox.vgrow="ALWAYS"/>
+
+    <!-- GAME OVER Label - Uses scalable em units -->
+    <Label fx:id="gameOverLabel" text="GAME OVER" 
+           textFill="#FFD700" 
+           style="-fx-font-size: 4em; -fx-font-family: Arial; -fx-font-weight: bold;">
+        <effect>
+            <DropShadow radius="15" spread="0.5" color="#FF8C00"/>
+        </effect>
+    </Label>
+
+    <!-- Score Display -->
+    <Label fx:id="scoreLabel" text="Score: 0" 
+           textFill="WHITE" 
+           style="-fx-font-size: 1.8em; -fx-font-family: Arial;"/>
+
+    <!-- High Score Display -->
+    <Label fx:id="highScoreLabel" text="High Score: 0" 
+           textFill="#90EE90" 
+           style="-fx-font-size: 1.4em; -fx-font-family: Arial;"/>
+
+    <!-- New High Score Label -->
+    <Label fx:id="newHighScoreLabel" text="NEW HIGH SCORE!" 
+           textFill="#FF4500" 
+           style="-fx-font-size: 1.5em; -fx-font-family: Arial; -fx-font-weight: bold;"
+           visible="false">
+        <effect>
+            <DropShadow radius="8" spread="0.5" color="gold"/>
+        </effect>
+    </Label>
+
+    <!-- Buttons Container - Uses maxWidth for responsiveness -->
+    <HBox spacing="30" alignment="CENTER" maxWidth="400">
+        <!-- Restart Button -->
+        <Button fx:id="restartButton" text="RESTART" onAction="#onRestartButtonClick" 
+                maxWidth="200" prefHeight="55" 
+                style="-fx-font-size: 1.4em; -fx-font-family: Arial; -fx-font-weight: bold; -fx-background-color: #4CAF50; -fx-text-fill: white; -fx-background-radius: 12; -fx-padding: 12 30 12 30;">
+            <effect>
+                <DropShadow radius="5" spread="0.3" color="black"/>
+            </effect>
+        </Button>
+
+        <!-- Back to Menu Button -->
+        <Button fx:id="menuButton" text="MENU" onAction="#onMenuButtonClick" 
+                maxWidth="200" prefHeight="55" 
+                style="-fx-font-size: 1.4em; -fx-font-family: Arial; -fx-font-weight: bold; -fx-background-color: #2196F3; -fx-text-fill: white; -fx-background-radius: 12; -fx-padding: 12 30 12 30;">
+            <effect>
+                <DropShadow radius="5" spread="0.3" color="black"/>
+            </effect>
+        </Button>
+    </HBox>
+
+    <!-- Vertical Spacer to help center content -->
+    <VBox VBox.vgrow="ALWAYS"/>
+
+    <!-- Padding -->
+    <padding>
+        <Insets top="40" right="40" bottom="40" left="40"/>
+    </padding>
+</VBox>

@@ -1,0 +1,5 @@
+#Snake Game High Scores
+#Wed Apr 01 20:09:46 GMT+07:00 2026
+classic=1200
+modern=780
+wall=750

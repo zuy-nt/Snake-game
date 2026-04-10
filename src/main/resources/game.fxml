@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.canvas.Canvas?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.effect.DropShadow?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="snake.GameController"
+            style="-fx-background-color: #1a1a1a;">
+
+    <!-- Top Bar -->
+    <top>
+        <HBox fx:id="topBar" alignment="CENTER_LEFT" spacing="20"
+              style="-fx-background-color: #388E3C; -fx-padding: 10;"
+              minHeight="50" maxHeight="60">
+
+            <Label fx:id="scoreLabel" text="Score: 0" textFill="WHITE"
+                   style="-fx-font-size: 1.2em; -fx-font-family: Arial; -fx-font-weight: bold;">
+                <effect>
+                    <DropShadow radius="2" spread="0.3" color="black"/>
+                </effect>
+            </Label>
+
+            <!-- Spacer -->
+            <HBox HBox.hgrow="ALWAYS"/>
+
+            <Label fx:id="mathExpressionLabel" text="" textFill="#FFD700"
+                   style="-fx-font-size: 1.1em; -fx-font-family: Arial; -fx-font-weight: bold;"
+                   visible="false">
+                <effect>
+                    <DropShadow radius="2" spread="0.3" color="black"/>
+                </effect>
+            </Label>
+
+            <!-- Spacer -->
+            <HBox HBox.hgrow="ALWAYS"/>
+
+            <Label fx:id="highScoreLabel" text="Top Score: 0" textFill="#FFD700"
+                   style="-fx-font-size: 1.1em; -fx-font-family: Arial; -fx-font-weight: bold;">
+                <effect>
+                    <DropShadow radius="2" spread="0.3" color="black"/>
+                </effect>
+            </Label>
+
+            <Button fx:id="soundButton" text="🔊" onAction="#onSoundButtonClick"
+                    minWidth="40" minHeight="40" maxWidth="50" maxHeight="50"
+                    style="-fx-font-size: 1em; -fx-font-family: Arial; -fx-background-color: transparent; -fx-background-radius: 20;"/>
+
+            <Button fx:id="exitButton" text="✕" onAction="#onExitButtonClick"
+                    minWidth="40" minHeight="40" maxWidth="50" maxHeight="50"
+                    style="-fx-font-size: 1em; -fx-font-family: Arial; -fx-background-color: #F44336; -fx-text-fill: white; -fx-background-radius: 20;"/>
+        </HBox>
+    </top>
+
+    <!-- Center: Canvas + Overlays stacked -->
+    <center>
+        <StackPane style="-fx-background-color: #1a1a1a;">
+
+            <!-- Canvas container — centered by StackPane -->
+            <StackPane maxWidth="600" maxHeight="600" minWidth="600" minHeight="600"
+                       style="-fx-border-color: #228B22; -fx-border-width: 2; -fx-border-style: solid;">
+                <Canvas fx:id="gameCanvas" width="600" height="600"/>
+            </StackPane>
+
+            <!-- Pause Overlay — sits on top, hidden by default -->
+            <VBox fx:id="pausePane" visible="false" alignment="CENTER"
+                  spacing="25" maxWidth="600" maxHeight="600"
+                  style="-fx-background-color: rgba(0,0,0,0.85);">
+
+                <Label text="PAUSE" textFill="#FFD700"
+                       style="-fx-font-size: 3.5em; -fx-font-family: Arial; -fx-font-weight: bold;">
+                    <effect>
+                        <DropShadow radius="10" spread="0.5" color="#FFD700"/>
+                    </effect>
+                </Label>
+
+                <HBox spacing="20" alignment="CENTER">
+                    <Button fx:id="resumeButton" text="RESUME" onAction="#onResumeButtonClick"
+                            maxWidth="200" prefHeight="50"
+                            style="-fx-font-size: 1.2em; -fx-font-family: Arial; -fx-background-color: #4CAF50; -fx-text-fill: white; -fx-background-radius: 10; -fx-padding: 10 25 10 25;">
+                        <effect>
+                            <DropShadow radius="3" spread="0.2" color="black"/>
+                        </effect>
+                    </Button>
+
+                    <Button fx:id="pauseMenuButton" text="MENU" onAction="#onPauseMenuButtonClick"
+                            maxWidth="200" prefHeight="50"
+                            style="-fx-font-size: 1.2em; -fx-font-family: Arial; -fx-background-color: #2196F3; -fx-text-fill: white; -fx-background-radius: 10; -fx-padding: 10 25 10 25;">
+                        <effect>
+                            <DropShadow radius="3" spread="0.2" color="black"/>
+                        </effect>
+                    </Button>
+                </HBox>
+            </VBox>
+
+            <!-- Game Over Overlay — sits on top, hidden by default -->
+            <VBox fx:id="gameOverPane" visible="false" alignment="CENTER"
+                  spacing="20" maxWidth="600" maxHeight="600"
+                  style="-fx-background-color: rgba(0,0,0,0.85);">
+
+                <Label text="GAME OVER" textFill="#FF5252"
+                       style="-fx-font-size: 3em; -fx-font-family: Arial; -fx-font-weight: bold;">
+                    <effect>
+                        <DropShadow radius="10" spread="0.5" color="red"/>
+                    </effect>
+                </Label>
+
+                <Label fx:id="finalScoreLabel" text="Score: 0" textFill="WHITE"
+                       style="-fx-font-size: 1.5em; -fx-font-family: Arial;"/>
+
+                <Label fx:id="newHighScoreLabel" text="NEW HIGH SCORE!" textFill="#FFD700"
+                       style="-fx-font-size: 1.2em; -fx-font-family: Arial;" visible="false">
+                    <effect>
+                        <DropShadow radius="5" spread="0.5" color="gold"/>
+                    </effect>
+                </Label>
+
+                <HBox spacing="20" alignment="CENTER">
+                    <Button fx:id="restartButton" text="RESTART" onAction="#onRestartButtonClick"
+                            maxWidth="200" prefHeight="50"
+                            style="-fx-font-size: 1.2em; -fx-font-family: Arial; -fx-background-color: #4CAF50; -fx-text-fill: white; -fx-background-radius: 10; -fx-padding: 10 25 10 25;"/>
+
+                    <Button fx:id="menuButton" text="MENU" onAction="#onMenuButtonClick"
+                            maxWidth="200" prefHeight="50"
+                            style="-fx-font-size: 1.2em; -fx-font-family: Arial; -fx-background-color: #2196F3; -fx-text-fill: white; -fx-background-radius: 10; -fx-padding: 10 25 10 25;"/>
+                </HBox>
+            </VBox>
+
+            <!-- Countdown Overlay — sits on top, hidden by default -->
+            <VBox fx:id="countdownPane" visible="false" alignment="CENTER"
+                  spacing="20" maxWidth="600" maxHeight="600"
+                  style="-fx-background-color: rgba(0,0,0,0.7);">
+
+                <Label fx:id="countdownLabel" text="3" alignment="CENTER"
+                       style="-fx-font-size: 8em; -fx-font-family: Arial; -fx-font-weight: bold; -fx-text-fill: #FFD700;">
+                    <effect>
+                        <DropShadow radius="15" spread="0.5" color="#FFD700"/>
+                    </effect>
+                </Label>
+            </VBox>
+
+        </StackPane>
+    </center>
+
+</BorderPane>
